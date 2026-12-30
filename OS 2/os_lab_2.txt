@@ -1,0 +1,270 @@
+chowgani_narendar@NG:~$ mkdir OS_Lab_2
+chowgani_narendar@NG:~$ cd OS_Lab_2
+chowgani_narendar@NG:~/OS_Lab_2$ pwd
+/home/chowgani_narendar/OS_Lab_2
+chowgani_narendar@NG:~/OS_Lab_2$ echo "Welcome to Operating Systems Lab" > file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ cat file1.txt
+Welcome to Operating Systems Lab
+chowgani_narendar@NG:~/OS_Lab_2$ ls -l file1.txt
+-rw-r--r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 644 file1.txt
+ls -l file1.txt
+-rw-r--r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod u+x file1.txt
+ls -l file1.txt
+-rwxr--r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod g+w file1.txt
+ls -l file1.txt
+-rwxrw-r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod o-r file1.txt
+ls -l file1.txt
+-rwxrw---- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 777 file1.txt
+ls -l file1.txt
+-rwxrwxrwx 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 755 file1.txt
+ls -l file1.txt
+-rwxr-xr-x 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 644 file1.txt
+ls -l file1.txt
+-rw-r--r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 600 file1.txt
+ls -l file1.txt
+-rw------- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 200 file1.txt
+ls -l file1.txt
+--w------- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod u+r file1.txt
+ls -l file1.txt
+-rw------- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ chmod 444 file1.txt
+ls -l file1.txt
+-r--r--r-- 1 chowgani_narendar chowgani_narendar 33 Dec 30 10:14 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ echo "New Line" >> file1.txt
+-bash: file1.txt: Permission denied
+chowgani_narendar@NG:~/OS_Lab_2$ chmod u+w file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ echo "New Line" >> file1.txt
+cat file1.txt
+Welcome to Operating Systems Lab
+New Line
+chowgani_narendar@NG:~/OS_Lab_2$ echo -e '#!/bin/bash\necho "Welcome to OS Lab"' > hello.sh
+chowgani_narendar@NG:~/OS_Lab_2$ chmod u+x hello.sh
+chowgani_narendar@NG:~/OS_Lab_2$ ./hello.sh
+Welcome to OS Lab
+chowgani_narendar@NG:~/OS_Lab_2$ whoami
+chowgani_narendar
+chowgani_narendar@NG:~/OS_Lab_2$ id
+uid=1000(chowgani_narendar) gid=1000(chowgani_narendar) groups=1000(chowgani_narendar),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev)
+chowgani_narendar@NG:~/OS_Lab_2$ sudo chown root:root file1.txt
+[sudo] password for chowgani_narendar:
+chowgani_narendar@NG:~/OS_Lab_2$ sudo chown "$USER:$(id -gn)" file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ ls -l file1.txt
+-rw-r--r-- 1 chowgani_narendar chowgani_narendar 42 Dec 30 10:17 file1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ original_umask=$(umask)
+chowgani_narendar@NG:~/OS_Lab_2$ umask 022
+chowgani_narendar@NG:~/OS_Lab_2$ touch sample1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ mkdir Folder1
+chowgani_narendar@NG:~/OS_Lab_2$ ls -ld sample1.txt Folder1
+drwxr-xr-x 2 chowgani_narendar chowgani_narendar 4096 Dec 30 10:19 Folder1
+-rw-r--r-- 1 chowgani_narendar chowgani_narendar    0 Dec 30 10:19 sample1.txt
+chowgani_narendar@NG:~/OS_Lab_2$ umask 077
+chowgani_narendar@NG:~/OS_Lab_2$ touch sample2.txt
+chowgani_narendar@NG:~/OS_Lab_2$ mkdir Folder2
+chowgani_narendar@NG:~/OS_Lab_2$ ls -ld sample2.txt Folder2
+drwx------ 2 chowgani_narendar chowgani_narendar 4096 Dec 30 10:19 Folder2
+-rw------- 1 chowgani_narendar chowgani_narendar    0 Dec 30 10:19 sample2.txt
+chowgani_narendar@NG:~/OS_Lab_2$ umask "$original_umask"
+chowgani_narendar@NG:~/OS_Lab_2$ ps
+    PID TTY          TIME CMD
+  11777 pts/0    00:00:00 bash
+  19263 pts/0    00:00:00 ps
+chowgani_narendar@NG:~/OS_Lab_2$ ps -e
+    PID TTY          TIME CMD
+      1 ?        00:00:02 systemd
+      2 hvc0     00:00:00 init-systemd(Ub
+      3 hvc0     00:00:00 init-watcher
+      8 hvc0     00:00:00 init
+    184 ?        00:00:00 cron
+    186 ?        00:00:00 dbus-daemon
+    191 ?        00:00:00 networkd-dispat
+    195 ?        00:00:00 systemd-logind
+    215 tty1     00:00:00 agetty
+    233 ?        00:00:00 unattended-upgr
+    318 pts/1    00:00:00 login
+    363 ?        00:00:00 systemd
+    364 ?        00:00:00 (sd-pam)
+    376 pts/1    00:00:00 bash
+   2020 ?        00:00:00 systemd-resolve
+   2022 ?        00:00:00 systemd-journal
+   2079 ?        00:00:00 systemd-timesyn
+   3353 ?        00:00:00 systemd-udevd
+  10968 ?        00:00:00 packagekitd
+  11537 ?        00:00:00 rsyslogd
+  11775 ?        00:00:00 SessionLeader
+  11776 ?        00:00:00 Relay(11777)
+  11777 pts/0    00:00:00 bash
+  14037 ?        00:00:00 polkitd
+  16684 ?        00:00:00 wsl-pro-service
+  19264 pts/0    00:00:00 ps
+chowgani_narendar@NG:~/OS_Lab_2$ ps -ef
+UID          PID    PPID  C STIME TTY          TIME CMD
+root           1       0  0 09:56 ?        00:00:02 /lib/systemd/systemd --system --deserialize 31
+root           2       1  0 09:56 hvc0     00:00:00 /init
+root           3       2  0 09:56 hvc0     00:00:00 init-watcher
+root           8       2  0 09:56 hvc0     00:00:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10 --log-truncate
+root         184       1  0 09:56 ?        00:00:00 /usr/sbin/cron -f -P
+message+     186       1  0 09:56 ?        00:00:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --systemd-activatio
+root         191       1  0 09:56 ?        00:00:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-triggers
+root         195       1  0 09:56 ?        00:00:00 /lib/systemd/systemd-logind
+root         215       1  0 09:56 tty1     00:00:00 /sbin/agetty -o -p -- \u --noclear tty1 linux
+root         233       1  0 09:56 ?        00:00:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade-shutdown --wai
+root         318       2  0 09:56 pts/1    00:00:00 /bin/login -f
+chowgan+     363       1  0 09:56 ?        00:00:00 /lib/systemd/systemd --user
+chowgan+     364     363  0 09:56 ?        00:00:00 (sd-pam)
+chowgan+     376     318  0 09:56 pts/1    00:00:00 -bash
+systemd+    2020       1  0 10:11 ?        00:00:00 /lib/systemd/systemd-resolved
+root        2022       1  0 10:11 ?        00:00:00 /lib/systemd/systemd-journald
+systemd+    2079       1  0 10:11 ?        00:00:00 /lib/systemd/systemd-timesyncd
+root        3353       1  0 10:12 ?        00:00:00 /lib/systemd/systemd-udevd
+root       10968       1  0 10:13 ?        00:00:00 /usr/libexec/packagekitd
+syslog     11537       1  0 10:13 ?        00:00:00 /usr/sbin/rsyslogd -n -iNONE
+root       11775       2  0 10:13 ?        00:00:00 /init
+root       11776   11775  0 10:13 ?        00:00:00 /init
+chowgan+   11777   11776  0 10:13 pts/0    00:00:00 -bash
+root       14037       1  0 10:15 ?        00:00:00 /usr/libexec/polkitd --no-debug
+root       16684       1  0 10:17 ?        00:00:00 /usr/libexec/wsl-pro-service
+root       19267    3353  0 10:20 ?        00:00:00 /lib/systemd/systemd-udevd
+chowgan+   19268   11777  0 10:20 pts/0    00:00:00 ps -ef
+chowgani_narendar@NG:~/OS_Lab_2$ ps aux
+USER         PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+root           1  0.1  0.1 167140 12948 ?        Ss   09:56   0:02 /lib/systemd/systemd --system --deserialize 31
+root           2  0.0  0.0   3820  2520 hvc0     Sl+  09:56   0:00 /init
+root           3  0.0  0.0   3680  2220 hvc0     S+   09:56   0:00 init-watcher
+root           8  0.0  0.0   3836  2440 hvc0     Sl+  09:56   0:00 plan9 --control-socket 7 --log-level 4 --server-fd 8 --pipe-fd 10
+root         184  0.0  0.0   4316  2792 ?        Ss   09:56   0:00 /usr/sbin/cron -f -P
+message+     186  0.0  0.0   8916  5180 ?        Ss   09:56   0:00 @dbus-daemon --system --address=systemd: --nofork --nopidfile --sy
+root         191  0.0  0.2  30108 19520 ?        Ss   09:56   0:00 /usr/bin/python3 /usr/bin/networkd-dispatcher --run-startup-trigge
+root         195  0.0  0.0  15340  7800 ?        Ss   09:56   0:00 /lib/systemd/systemd-logind
+root         215  0.0  0.0   3204  2228 tty1     Ss+  09:56   0:00 /sbin/agetty -o -p -- \u --noclear tty1 linux
+root         233  0.0  0.2 107180 21976 ?        Ssl  09:56   0:00 /usr/bin/python3 /usr/share/unattended-upgrades/unattended-upgrade
+root         318  0.0  0.0   7532  5100 pts/1    Ss   09:56   0:00 /bin/login -f
+chowgan+     363  0.0  0.1  17072  9796 ?        Ss   09:56   0:00 /lib/systemd/systemd --user
+chowgan+     364  0.0  0.0 103512  5224 ?        S    09:56   0:00 (sd-pam)
+chowgan+     376  0.0  0.0   6096  5192 pts/1    S+   09:56   0:00 -bash
+systemd+    2020  0.0  0.1  26216 14328 ?        Ss   10:11   0:00 /lib/systemd/systemd-resolved
+root        2022  0.0  0.1  55904 14620 ?        S<s  10:11   0:00 /lib/systemd/systemd-journald
+systemd+    2079  0.0  0.0  89372  7516 ?        Ssl  10:11   0:00 /lib/systemd/systemd-timesyncd
+root        3353  0.0  0.0  22360  5764 ?        Ss   10:12   0:00 /lib/systemd/systemd-udevd
+root       10968  0.0  0.2 293048 20972 ?        Ssl  10:13   0:00 /usr/libexec/packagekitd
+syslog     11537  0.0  0.0 222416  5608 ?        Ssl  10:13   0:00 /usr/sbin/rsyslogd -n -iNONE
+root       11775  0.0  0.0   3824  1496 ?        Ss   10:13   0:00 /init
+root       11776  0.0  0.0   3892  1564 ?        R    10:13   0:00 /init
+chowgan+   11777  0.0  0.0   6216  5244 pts/0    Ss   10:13   0:00 -bash
+root       14037  0.0  0.0 234540  7788 ?        Ssl  10:15   0:00 /usr/libexec/polkitd --no-debug
+root       16684  0.0  0.1 1830456 13924 ?       Ssl  10:17   0:00 /usr/libexec/wsl-pro-service
+chowgan+   19269  0.0  0.0   7500  3392 pts/0    R+   10:21   0:00 ps aux
+chowgani_narendar@NG:~/OS_Lab_2$ top
+top - 10:21:14 up 25 min,  1 user,  load average: 0.26, 0.77, 0.54
+Tasks:  28 total,   1 running,  27 sleeping,   0 stopped,   0 zombie
+%Cpu(s):  0.0 us,  0.0 sy,  0.0 ni, 99.9 id,  0.1 wa,  0.0 hi,  0.0 si,  0.0 st
+MiB Mem :   7786.8 total,   5838.6 free,    401.9 used,   1546.3 buff/cache
+MiB Swap:   2048.0 total,   2048.0 free,      0.0 used.   7205.0 avail Mem
+
+    PID USER      PR  NI    VIRT    RES    SHR S  %CPU  %MEM     TIME+ COMMAND
+      1 root      20   0  167140  12948   8592 S   0.0   0.2   0:02.72 systemd
+      2 root      20   0    3820   2520   2392 S   0.0   0.0   0:00.01 init-systemd(Ub
+      3 root      20   0    3680   2220   2120 S   0.0   0.0   0:00.00 init-watcher
+      8 root      20   0    3836   2440   2316 S   0.0   0.0   0:00.00 init
+    184 root      20   0    4316   2792   2536 S   0.0   0.0   0:00.00 cron
+    186 message+  20   0    8916   5180   4204 S   0.0   0.1   0:00.77 dbus-daemon
+    191 root      20   0   30108  19520  10484 S   0.0   0.2   0:00.13 networkd-dispat
+    195 root      20   0   15340   7800   6788 S   0.0   0.1   0:00.31 systemd-logind
+    215 root      20   0    3204   2228   2092 S   0.0   0.0   0:00.00 agetty
+    233 root      20   0  107180  21976  13724 S   0.0   0.3   0:00.10 unattended-upgr
+    318 root      20   0    7532   5100   4180 S   0.0   0.1   0:00.01 login
+    363 chowgan+  20   0   17072   9796   8188 S   0.0   0.1   0:00.06 systemd
+    364 chowgan+  20   0  103512   5224   1696 S   0.0   0.1   0:00.00 (sd-pam)
+    376 chowgan+  20   0    6096   5192   3464 S   0.0   0.1   0:00.01 bash
+   2020 systemd+  20   0   26216  14328   9292 S   0.0   0.2   0:00.05 systemd-resolve
+   2022 root      19  -1   55904  14624  13660 S   0.0   0.2   0:00.10 systemd-journal
+   2079 systemd+  20   0   89372   7516   6596 S   0.0   0.1   0:00.05 systemd-timesyn
+   3353 root      20   0   22360   5764   4764 S   0.0   0.1   0:00.11 systemd-udevd
+  10968 root      20   0  293048  20972  17924 S   0.0   0.3   0:00.13 packagekitd
+  11537 syslog    20   0  222416   5608   4716 S   0.0   0.1   0:00.01 rsyslogd
+  11775 root      20   0    3824   1496   1364 S   0.0   0.0   0:00.00 SessionLeader
+  11776 root      20   0    3892   1564   1364 S   0.0   0.0   0:00.01 Relay(11777)
+  11777 chowgan+  20   0    6216   5244   3488 S   0.0   0.1   0:00.10 bash
+  14037 root      20   0  234540   7788   6916 S   0.0   0.1   0:00.05 polkitd
+  16684 root      20   0 1830456  13924  11368 S   0.0   0.2   0:00.05 wsl-pro-service
+  19272 chowgan+  20   0    7832   3896   3260 R   0.0   0.0   0:00.00 top
+  19273 root      20   0   22360   2884   1872 S   0.0   0.0   0:00.00 systemd-udevd
+  19274 root      20   0   22360   2884   1872 S   0.0   0.0   0:00.00 systemd-udevd
+
+
+chowgani_narendar@NG:~/OS_Lab_2$ sleep 300 &
+[1] 19277
+chowgani_narendar@NG:~/OS_Lab_2$ echo $!
+19277
+chowgani_narendar@NG:~/OS_Lab_2$ kill $!
+chowgani_narendar@NG:~/OS_Lab_2$ kill $! 19277
+-bash: kill: (19277) - No such process
+-bash: kill: (19277) - No such process
+[1]+  Terminated              sleep 300
+chowgani_narendar@NG:~/OS_Lab_2$ sleep 300
+^Z
+[1]+  Stopped                 sleep 300
+chowgani_narendar@NG:~/OS_Lab_2$ jobs
+[1]+  Stopped                 sleep 300
+chowgani_narendar@NG:~/OS_Lab_2$ bg %1
+[1]+ sleep 300 &
+chowgani_narendar@NG:~/OS_Lab_2$ fg %1
+sleep 300
+^Z
+[1]+  Stopped                 sleep 300
+chowgani_narendar@NG:~/OS_Lab_2$ mkdir -p Source
+chowgani_narendar@NG:~/OS_Lab_2$ touch Source/file1.txt Source/file2.txt Source/file3.txt Source/file4.csv
+chowgani_narendar@NG:~/OS_Lab_2$ ls Source
+file1.txt  file2.txt  file3.txt  file4.csv
+chowgani_narendar@NG:~/OS_Lab_2$ nano file_management.sh <<'EOF'
+> #!/bin/bash
+
+source="Source"
+backup="Backup"
+count=0
+
+if [ ! -d "$backup" ]
+then
+    mkdir "$backup"
+    echo "Backup directory created"
+fi
+
+for file in "$source"/*.txt
+do
+    if [ -f "$file" ]
+    then
+        if cp "$file" "$backup/"
+        then
+            echo "Copied: $file"
+            count=$((count+1))
+        fi
+    fi
+done
+
+echo "Total files copied: $count"
+> EOF
+Too many errors from stdin
+
+Buffer written to file_management.sh.save
+chowgani_narendar@NG:~/OS_Lab_2$ chmod +x file_management.sh
+chmod: cannot access 'file_management.sh': No such file or directory
+chowgani_narendar@NG:~/OS_Lab_2$ ./file_management.sh
+-bash: ./file_management.sh: No such file or directory
+chowgani_narendar@NG:~/OS_Lab_2$ nano file_management.sh
+chowgani_narendar@NG:~/OS_Lab_2$ chmod +x file_management.sh
+chowgani_narendar@NG:~/OS_Lab_2$ ./file_management.sh
+Backup directory created
+Copied: Source/file1.txt
+Copied: Source/file2.txt
+Copied: Source/file3.txt
+Total files copied: 3
+chowgani_narendar@NG:~/OS_Lab_2$
